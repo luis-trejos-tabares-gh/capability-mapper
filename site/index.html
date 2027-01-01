@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capability Mapper: software jobs and the skills they ask for</title>
+<meta name="description" content="The latest software engineering jobs worldwide, the skills each one asks for, and where to learn them. Free, with a country filter.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>See what software jobs ask for, then learn it</h1>
+  <p id="summary">Loading the latest jobs.</p>
+</header>
+<main>
+  <section aria-labelledby="jobs-title">
+    <div class="bar">
+      <h2 id="jobs-title">Latest jobs</h2>
+      <label>Country <select id="country"><option value="">Worldwide</option></select></label>
+    </div>
+    <p id="status" role="status"></p>
+    <ol id="jobs"></ol>
+    <button id="more" class="btn" hidden>Show 30 more</button>
+  </section>
+  <aside aria-labelledby="demand-title">
+    <h2 id="demand-title">Most requested skills</h2>
+    <p id="demand-note"></p>
+    <ol id="demand"></ol>
+  </aside>
+</main>
+<footer>
+  <p>Jobs come from public boards on Greenhouse, Lever and Ashby, and from <a href="https://himalayas.app">Himalayas</a>. Board list: <a href="https://github.com/storesignalhq/ats-job-boards">storesignalhq/ats-job-boards</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+  <p>Skills are matched by keyword, so check the posting before you apply. Code: <a href="https://github.com/luis-trejos-tabares-gh/capability-mapper">GitHub</a>.</p>
+</footer>
+</body>
+</html>

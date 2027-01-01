@@ -1,0 +1,31 @@
+name: Collect and publish
+on:
+  schedule:
+    - cron: "0 0 * * *" # 00:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: collect
+jobs:
+  collect:
+    # Set the repository variable PUBLISH to "true" once the secrets below exist.
+    if: vars.PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m collector --min-jobs 5000
+        env:
+          HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
+      # Never upload site/data as an artifact: this repository is public and Himalayas forbids passing its jobs on.
+      - run: npx --yes wrangler@4.177.0 pages deploy site --project-name=capability-mapper --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

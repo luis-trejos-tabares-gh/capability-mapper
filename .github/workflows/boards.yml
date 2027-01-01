@@ -1,0 +1,27 @@
+name: Refresh board list
+on:
+  schedule:
+    - cron: "0 0 1 * *" # 00:00 UTC on the 1st
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m collector.refresh_boards
+      - run: python -m unittest
+      # This commit also counts as activity, so GitHub keeps the daily schedule on.
+      - run: |
+          git diff --quiet config/boards.csv && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the company board list" config/boards.csv
+          git push
